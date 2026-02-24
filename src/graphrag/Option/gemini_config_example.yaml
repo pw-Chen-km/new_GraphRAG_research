@@ -1,0 +1,44 @@
+# Gemini API 配置範例
+# 將此配置複製到 merged_config.yaml 的 llm 區段
+
+# 全域 LLM 設定 - 使用 Gemini
+llm:
+  api_type: "gemini"  # 使用 Gemini provider
+  model: "gemini-pro"  # 或 gemini-1.5-pro, gemini-1.5-flash 等
+  api_key: "YOUR_GEMINI_API_KEY"  # 從 https://makersuite.google.com/app/apikey 取得
+  temperature: 0.0
+  max_token: 4096
+  timeout: 600
+
+# Embedding 設定
+# 注意：Gemini 目前的 embedding API 與 OpenAI 不同
+# 有兩個選擇：
+
+# 選項 1: 繼續使用 OpenAI embedding (推薦，因為專案已支援)
+embedding:
+  api_type: "openai"
+  model: "text-embedding-3-small"
+  api_key: "YOUR_OPENAI_API_KEY"  # 仍需要 OpenAI API key 用於 embedding
+  dimensions: 1024
+  embed_batch_size: 100
+
+# 選項 2: 使用 HuggingFace 本地 embedding (不需額外 API key)
+# embedding:
+#   api_type: "hf"
+#   model: "BAAI/bge-m3"
+#   cache_dir: ""
+#   dimensions: 1024
+#   max_token_size: 8192
+#   embed_batch_size: 128
+
+# 可用的 Gemini 模型：
+# - gemini-pro: 標準版本，適合一般用途
+# - gemini-1.5-pro: 最新版本，更強大
+# - gemini-1.5-flash: 更快速的版本
+# - gemini-pro-vision: 支援圖像輸入（如果需要）
+
+# 取得 API Key:
+# 1. 前往 https://makersuite.google.com/app/apikey
+# 2. 登入 Google 帳號
+# 3. 建立新的 API key
+# 4. 將 API key 貼到上方 api_key 欄位

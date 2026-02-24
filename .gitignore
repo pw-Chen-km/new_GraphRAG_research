@@ -1,0 +1,28 @@
+# ==========================================
+# 專案重構後的標準 .gitignore 檔
+# ==========================================
+
+# 1. Python 及環境虛擬檔 (這點非常重要，防止超大 CUDA 庫上傳)
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# 2. 資料集與模型快取區 (包含 raw, processed, cache 等所有超大檔案)
+data/
+YOUR_OWN_NLTK_CACHE_PATH/
+
+# 3. 日誌與實驗輸出
+src/graphrag/Logs/
+*.log
+Results/
+Metrics/
+
+# 4. 作業系統與編輯器產生檔
+.DS_Store
+.idea/
+.vscode/
+
+# 5. jupyter 快取
+.ipynb_checkpoints/
